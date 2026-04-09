@@ -4,6 +4,7 @@ minicv.features
 Image feature extraction: histograms, histogram equalisation, Sobel features.
 """
 
+from matplotlib.pyplot import hist
 import numpy as np
 from .utils import to_float, to_uint8
 from .filters import sobel_gradients
@@ -49,8 +50,9 @@ def compute_histogram(image, bins=256, channel=None):
     img_f = to_float(image)
 
     def _hist(arr):
-       hist, _ = np.histogram(arr.ravel(), bins=bins, range=(0.0, 1.0))
-       return hist
+         hist, _ = np.histogram(arr.ravel(), bins=bins, range=(0.0, 1.0))
+         return hist
+     
     if img_f.ndim == 2:
         return _hist(img_f)
 
@@ -107,7 +109,7 @@ def histogram_equalization(image):
         img_u8 = image.copy()
 
     def _equalize_channel(ch):
-        hist, _ = np.histogram(ch.ravel(), bins=256, range=(0, 256))
+        hist = np.histogram(ch.ravel(), bins=256, range=(0, 256))
         cdf = hist.cumsum()
         # Normalise CDF ignoring zero bins
         cdf_min = cdf[cdf > 0].min()
